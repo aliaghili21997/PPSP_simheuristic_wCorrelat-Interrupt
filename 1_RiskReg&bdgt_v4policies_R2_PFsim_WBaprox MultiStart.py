@@ -276,7 +276,7 @@ for i in range(len(budgetting_confidence_policies)):
     #I take the column of bdgtperproject_matrix that corresponds to the budgetting confidence policy
     bdgtperproject=bdgtperproject_matrix[:,i]
     #I define the budget constraint #was 250k
-    maxbdgt = 3800
+    maxbdgt = 3300
     #open a file named "expected_cash_flows.txt", that includes ten rows and five columns, and store the values in a list. Each row corresponds to a project, and each column corresponds to a year
     cashflows = []
     with open('RND_Schedules/expected_cash_flows.txt') as f:
