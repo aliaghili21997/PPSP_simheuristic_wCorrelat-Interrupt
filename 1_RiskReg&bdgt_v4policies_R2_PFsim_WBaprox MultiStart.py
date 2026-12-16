@@ -2,6 +2,8 @@
 
 #* get execution time 
 import time
+import os
+from pathlib import Path
 
 start_time = time.time()
 
@@ -39,6 +41,26 @@ from survival_value_extractor import *
 
 #I define the number of candidates to be considered
 nrcandidates = 10
+
+# Optional validation input; unset environment variable preserves original execution.
+stage1_bank_path = os.environ.get("PPSP_STAGE1_BANK")
+stage1_bank = None
+stage1_bank_info = None
+validation_results_dir = None
+if stage1_bank_path:
+    import json
+    import tempfile
+    from scenario_manager import load_stage1_bank
+    stage1_bank, stage1_bank_info = load_stage1_bank(
+        stage1_bank_path, input_dir=Path("RND_Schedules"),
+        projects=nrcandidates, iterations=10000,
+    )
+    validation_parent = Path(__file__).resolve().parent / "results" / "shared_stage1"
+    validation_parent.mkdir(parents=True, exist_ok=True)
+    validation_results_dir = Path(tempfile.mkdtemp(prefix="run-", dir=validation_parent))
+    print("Shared Stage-1 dataset:", stage1_bank_info)
+    print("Stage-1: loading fixed shared raw cost samples; no Stage-1 redraw")
+    print("Validation results directory:", validation_results_dir)
 
 #defining a global array that stores all portfolios generated (and another one for the ones that entail a solution)
 tested_portfolios = []
@@ -217,7 +239,10 @@ for i in range(nrcandidates):
     #print(filename)
     myriskreg = read_ods(filename, "riskreg")
     #compute MonteCarlo Simulation and store the results in an array called "sim_durations"
-    sim_costs = MCS_CPM_RR(mydata, myriskreg, iterations)
+    if stage1_bank is None:
+        sim_costs = MCS_CPM_RR(mydata, myriskreg, iterations)
+    else:
+        sim_costs = list(stage1_bank[:, i])
     #multiply each value in sim_durations by 5000 to get the results in Euros
     #store each of the results from the MCS in an array where the columns correspond to the projects and the rows correspond to the iterations
     mcs_results.append(sim_costs)
@@ -304,6 +329,49 @@ portfolio_results = [x[0] for x in solutions]
 #separate the budgets taken from the solutions list
 budgets = [x[2] for x in solutions]
 
+# Archive existing selection results only; do not change any selection rule.
+if stage1_bank is not None:
+    if not np.array_equal(np.asarray(mcs_results, dtype=np.float64).T, stage1_bank):
+        raise ValueError("Stage-1 samples used by baseline differ from the bank")
+    validation_rows = []
+    for k, bcp in enumerate(budgetting_confidence_policies):
+        portfolio = np.asarray(portfolio_results[k], dtype=int)
+        allocated_budget = float(np.dot(bdgtperproject_matrix[:, k], portfolio))
+        # Preserve the original reported (rounded) NPV and budget.
+        raw_total_cost = stage1_bank @ portfolio
+        row = {
+            "bcp": float(bcp),
+            "portfolio": portfolio.tolist(),
+            "selected_projects": [int(j + 1) for j in np.flatnonzero(portfolio)],
+            "npv_original": float(npv_results[k]),
+            "budget_original": float(budgets[k]),
+            "allocated_budget_unrounded": allocated_budget,
+            "nominal_budget_feasible": bool(allocated_budget <= maxbdgt),
+            "raw_stage1_mean_cost": float(raw_total_cost.mean()),
+            "raw_stage1_cost_reliability": float(np.count_nonzero(raw_total_cost <= maxbdgt) / iterations),
+        }
+        validation_rows.append(row)
+        print("BASELINE BCP RESULT:", row)
+    pd.DataFrame(validation_rows).to_csv(validation_results_dir / "baseline_bcp_results.csv", index=False)
+    pd.DataFrame(bdgtperproject_matrix,
+                 index=[f"P{j+1:02d}" for j in range(nrcandidates)],
+                 columns=budgetting_confidence_policies).to_csv(
+                     validation_results_dir / "baseline_project_bcp_budgets.csv")
+    with (validation_results_dir / "baseline_shared_stage1_results.json").open("w", encoding="utf-8") as f:
+        json.dump({
+            "settings": {
+                "stage1_source": "shared_bank",
+                "stage1_bank": stage1_bank_info,
+                "pbl": float(maxbdgt),
+                "wacc": float(wacc),
+                "budgetting_confidence_policies": budgetting_confidence_policies,
+                "npv_definition": "Original baseline NPV, deterministic cash flows and WACC, BCP-based budget",
+                "raw_stage1_cost_reliability_definition": "Fraction of independent raw Stage-1 costs within PBL; diagnostic only, not a selection constraint",
+            },
+            "results": validation_rows,
+        }, f, indent=2)
+    print("Verified baseline consumed the shared cost matrix exactly.")
+
 #*** execution time
 print("Execution time after OPTIMIZATION step: %s milli-seconds" %((time.time() - start_time)* 1000))
 
@@ -340,6 +408,11 @@ for i, budget in enumerate(budgets):
 
 plt.text(nrcandidates + 2, len(budgetting_confidence_policies) / 2, "Portfolio Budget", ha='center', va='center', rotation=270, fontsize=12)
 plt.tight_layout()
+
+# Save the two original selection plots only in validation mode.
+if validation_results_dir is not None:
+    plt.figure(1).savefig(validation_results_dir / "baseline_npv_vs_bcp.png", dpi=150, bbox_inches="tight")
+    fig.savefig(validation_results_dir / "baseline_portfolio_heatmap.png", dpi=150, bbox_inches="tight")
 
 
 #calculate the variance of the portfolio for each budgetting confidence policy by taking the sum of the squared standard deviations of each project
