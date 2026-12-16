@@ -1,0 +1,337 @@
+{
+  "settings": {
+    "stage1_source": "shared_bank",
+    "stage1_bank": {
+      "dataset_id": "dataset_001",
+      "manifest_sha256": "ea718f3a5f4aef1c04d0b9dd6f81a74437cfbbdc89b712e013b735555147ec35",
+      "cost_matrix_sha256": "02681afe92cdce2cf8b83a937a95251d030069d55e789456c03d8ffcfa3bdeb9",
+      "shape": [
+        10000,
+        10
+      ]
+    },
+    "pbl": 3800.0,
+    "wacc": 0.1,
+    "budgetting_confidence_policies": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "npv_definition": "Original baseline NPV, deterministic cash flows and WACC, BCP-based budget",
+    "raw_stage1_cost_reliability_definition": "Fraction of independent raw Stage-1 costs within PBL; diagnostic only, not a selection constraint"
+  },
+  "results": [
+    {
+      "bcp": 0.5,
+      "portfolio": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "selected_projects": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "npv_original": 3653258.0,
+      "budget_original": 3789.0,
+      "allocated_budget_unrounded": 3789.42,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3813.9418090000004,
+      "raw_stage1_cost_reliability": 0.4582
+    },
+    {
+      "bcp": 0.55,
+      "portfolio": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "selected_projects": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "npv_original": 3633369.0,
+      "budget_original": 3784.0,
+      "allocated_budget_unrounded": 3783.83,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3768.4908060000002,
+      "raw_stage1_cost_reliability": 0.6223
+    },
+    {
+      "bcp": 0.6,
+      "portfolio": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "selected_projects": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "npv_original": 3632527.0,
+      "budget_original": 3716.0,
+      "allocated_budget_unrounded": 3716.2,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3663.7600939999998,
+      "raw_stage1_cost_reliability": 0.9045
+    },
+    {
+      "bcp": 0.65,
+      "portfolio": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "selected_projects": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "npv_original": 3632485.0,
+      "budget_original": 3758.0,
+      "allocated_budget_unrounded": 3758.1500000000005,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3663.7600939999998,
+      "raw_stage1_cost_reliability": 0.9045
+    },
+    {
+      "bcp": 0.7,
+      "portfolio": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "selected_projects": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "npv_original": 3602764.0,
+      "budget_original": 3795.0,
+      "allocated_budget_unrounded": 3795.21,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3657.179025,
+      "raw_stage1_cost_reliability": 0.9096
+    },
+    {
+      "bcp": 0.75,
+      "portfolio": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "selected_projects": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "npv_original": 3274028.0,
+      "budget_original": 3688.0,
+      "allocated_budget_unrounded": 3688.47,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3509.4072409999994,
+      "raw_stage1_cost_reliability": 0.9955
+    },
+    {
+      "bcp": 0.8,
+      "portfolio": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "selected_projects": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "npv_original": 3273977.0,
+      "budget_original": 3739.0,
+      "allocated_budget_unrounded": 3739.29,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3509.4072409999994,
+      "raw_stage1_cost_reliability": 0.9955
+    },
+    {
+      "bcp": 0.85,
+      "portfolio": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "selected_projects": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "npv_original": 3254080.0,
+      "budget_original": 3741.0,
+      "allocated_budget_unrounded": 3741.0299999999997,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3463.956238,
+      "raw_stage1_cost_reliability": 0.9993
+    },
+    {
+      "bcp": 0.9,
+      "portfolio": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "selected_projects": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "npv_original": 3253220.0,
+      "budget_original": 3692.0,
+      "allocated_budget_unrounded": 3691.7300000000005,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3359.2255260000006,
+      "raw_stage1_cost_reliability": 1.0
+    },
+    {
+      "bcp": 0.95,
+      "portfolio": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "selected_projects": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "npv_original": 3226600.0,
+      "budget_original": 3708.0,
+      "allocated_budget_unrounded": 3707.88,
+      "nominal_budget_feasible": true,
+      "raw_stage1_mean_cost": 3240.871076,
+      "raw_stage1_cost_reliability": 1.0
+    }
+  ]
+}
